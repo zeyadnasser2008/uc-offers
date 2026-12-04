@@ -53,6 +53,7 @@ input:focus{border-color:#4cc9f0}
 <div class="err" id="err"></div>
 <button class="go" id="go">ابعت الطلب على واتساب</button>
 
+<div class="card note" style="margin-top:14px;font-size:20px;font-weight:800;direction:ltr">𝐂𝐚𝐬𝐡 ➜ 01067739437 ★</div>
 <div class="card note" style="margin-top:14px">بعد ما تبعت الطلب هتتواصل معاك على واتساب، وتدفع فودافون كاش أو إنستاباي، وبعد التأكيد بيتم الشحن.<br>الدفع بيتأكد يدوي، مفيش دفع من الصفحة دي.</div>
 <a class="back" href="./">رجوع للعروض</a>
 <div class="credit">تصميم Zeyadnasser</div>
@@ -85,9 +86,10 @@ document.getElementById("go").onclick=function(){
  var id=digits();
  if(id.length<5||id.length>14){err.textContent="اكتب الـ ID بشكل صحيح (أرقام بس)";return}
  var o=OFFERS[sel];
- var msg="السلام عليكم، عايز أطلب شدات ببجي:\nالعرض: من "+o.a+" ل "+o.b+" شدة\nالسعر: "+o.p+" جنيه\nID اللاعب: "+id+"\nهدفع فودافون كاش / إنستاباي.";
+ var msg="السلام عليكم، عايز أطلب شدات ببجي:\nالعرض: من "+o.a+" ل "+o.b+" شدة\nالسعر: "+o.p+" جنيه\nID اللاعب: "+id+"\nهدفع فودافون كاش / إنستاباي.\n𝐂𝐚𝐬𝐡 ➜ 01067739437 ★";
  window.open("https://wa.me/"+NUM+"?text="+encodeURIComponent(msg),"_blank");
 };
 </script>
 </body>
 </html>
+
