@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0620">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>عروض شدات ببجي QR</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;color:#fff;background:linear-gradient(120deg,#12002b,#3a0ca3,#00b4d8,#f72585,#7209b7,#12002b);background-size:400% 400%;animation:bg 14s ease infinite;padding:env(safe-area-inset-top) 0 40px}
+@keyframes bg{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+.wrap{max-width:480px;margin:0 auto;padding:18px 16px}
+h1{text-align:center;font-size:30px;margin:10px 0 4px;background:linear-gradient(90deg,#fff,#ffe66d,#4cc9f0,#fff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;filter:drop-shadow(0 0 12px #f72585aa)}
+@keyframes shine{to{background-position:300% 0}}
+.sub{text-align:center;opacity:.85;font-size:14px;margin-bottom:18px}
+.card{background:rgba(10,5,30,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:14px 16px;margin-bottom:12px;box-shadow:0 0 22px rgba(114,9,183,.45)}
+.offer{display:flex;align-items:center;justify-content:space-between;gap:10px;animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 28px rgba(76,201,240,.7)}}
+.offer .q{font-size:17px;font-weight:700;line-height:1.5}
+.offer .q b{color:#ffe66d}
+.price{white-space:nowrap;font-size:22px;font-weight:800;color:#111;background:linear-gradient(90deg,#ffe66d,#ff9f1c,#ffe66d);background-size:300% 100%;animation:shine 3s linear infinite;border-radius:12px;padding:8px 14px}
+.note{text-align:center;font-size:15px;line-height:1.8}
+.note b{color:#ffe66d}
+.gifts{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.gifts span{background:rgba(255,255,255,.15);border-radius:10px;padding:5px 12px;font-weight:700}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;border-radius:14px;padding:15px;font-weight:800;font-size:18px;margin-bottom:10px;color:#fff}
+.wa{background:linear-gradient(90deg,#25d366,#128c7e,#25d366);background-size:300% 100%;animation:shine 3s linear infinite;box-shadow:0 0 20px #25d366aa}
+.tel{background:linear-gradient(90deg,#f72585,#7209b7,#4361ee,#f72585);background-size:300% 100%;animation:shine 4s linear infinite}
+.num{text-align:center;direction:ltr;font-size:20px;letter-spacing:1px;margin:6px 0 14px;opacity:.95}
+.credit{text-align:center;opacity:.7;font-size:12px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>عروض QR 🔥🔥🔥</h1>
+<div class="sub">عروض شدات ببجي</div>
+
+<div class="card offer"><div class="q">من <b>400</b> ل <b>800</b> شدة</div><div class="price">320</div></div>
+<div class="card offer"><div class="q">من <b>800</b> ل <b>1500</b> شدة</div><div class="price">580</div></div>
+<div class="card offer"><div class="q">من <b>2300</b> ل <b>3500</b> شدة</div><div class="price">1350</div></div>
+<div class="card offer"><div class="q">من <b>4400</b> ل <b>6800</b> شدة</div><div class="price">2550</div></div>
+<div class="card offer"><div class="q">من <b>9500</b> ل <b>15 ألف</b> شدة</div><div class="price">5000</div></div>
+
+<div class="card note">كل ده طبعا غير هدايا الشراء<br><b>بيتحسب في هدايا الشراء</b>
+<div class="gifts"><span>300</span><span>600</span><span>1500</span><span>3000</span></div></div>
+
+<div class="card">
+<a class="btn wa" href="https://wa.me/201067739437" target="_blank" rel="noopener">تواصل معايا على واتساب</a>
+<a class="btn tel" href="tel:+201067739437">اتصل دلوقتي</a>
+<div class="num">01067739437</div>
+</div>
+
+<div class="credit">تصميم Zeyadnasser</div>
+</div>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>
