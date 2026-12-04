@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0620">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>اطلب شدات ببجي - QR</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;color:#fff;background:linear-gradient(120deg,#12002b,#3a0ca3,#00b4d8,#f72585,#7209b7,#12002b);background-size:400% 400%;animation:bg 14s ease infinite;padding:env(safe-area-inset-top) 0 40px}
+@keyframes bg{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+.wrap{max-width:480px;margin:0 auto;padding:18px 16px}
+h1{text-align:center;font-size:28px;margin:10px 0 4px;background:linear-gradient(90deg,#fff,#ffe66d,#4cc9f0,#fff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;filter:drop-shadow(0 0 12px #f72585aa)}
+@keyframes shine{to{background-position:300% 0}}
+.sub{text-align:center;opacity:.85;font-size:14px;margin-bottom:18px}
+.card{background:rgba(10,5,30,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:14px 16px;margin-bottom:12px;box-shadow:0 0 22px rgba(114,9,183,.45)}
+h2{font-size:17px;margin:0 0 10px;color:#ffe66d}
+.pk{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;color:#fff;font:inherit;text-align:right;background:rgba(255,255,255,.08);border:2px solid transparent;border-radius:14px;padding:12px 14px;margin-bottom:8px;cursor:pointer}
+.pk .q{font-size:16px;font-weight:700}
+.pk .q b{color:#ffe66d}
+.pk .p{white-space:nowrap;font-weight:800;color:#111;background:linear-gradient(90deg,#ffe66d,#ff9f1c);border-radius:10px;padding:6px 12px}
+.pk.on{border-color:#25d366;background:rgba(37,211,102,.18);box-shadow:0 0 18px #25d366aa}
+input{width:100%;font:inherit;font-size:18px;direction:ltr;text-align:center;color:#fff;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.25);border-radius:12px;padding:13px;outline:none}
+input:focus{border-color:#4cc9f0}
+.hint{font-size:13px;opacity:.8;margin-top:6px;text-align:center}
+.err{color:#ff8fab;text-align:center;font-size:14px;min-height:20px;margin-bottom:6px}
+.go{display:block;width:100%;border:0;border-radius:14px;padding:16px;font:inherit;font-weight:800;font-size:19px;color:#fff;cursor:pointer;background:linear-gradient(90deg,#25d366,#128c7e,#25d366);background-size:300% 100%;animation:shine 3s linear infinite;box-shadow:0 0 20px #25d366aa}
+.sum{text-align:center;font-size:16px;line-height:1.8;min-height:30px}
+.sum b{color:#ffe66d}
+.note{text-align:center;font-size:14px;line-height:1.9;opacity:.9}
+.back{display:block;text-align:center;color:#fff;opacity:.8;margin-top:6px;font-size:14px}
+.credit{text-align:center;opacity:.7;font-size:12px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>اطلب شداتك 🔥</h1>
+<div class="sub">اختار العرض واكتب الـ ID وابعت على واتساب</div>
+
+<div class="card">
+<h2>١) اختار العرض</h2>
+<div id="list"></div>
+</div>
+
+<div class="card">
+<h2>٢) ID اللاعب</h2>
+<input id="pid" inputmode="numeric" autocomplete="off" placeholder="مثال: 5123456789" maxlength="14">
+<div class="hint">الـ ID أرقام بس (من البروفايل جوه اللعبة)</div>
+</div>
+
+<div class="card sum" id="sum">اختار عرض الأول</div>
+<div class="err" id="err"></div>
+<button class="go" id="go">ابعت الطلب على واتساب</button>
+
+<div class="card note" style="margin-top:14px">بعد ما تبعت الطلب هتتواصل معاك على واتساب، وتدفع فودافون كاش أو إنستاباي، وبعد التأكيد بيتم الشحن.<br>الدفع بيتأكد يدوي، مفيش دفع من الصفحة دي.</div>
+<a class="back" href="./">رجوع للعروض</a>
+<div class="credit">تصميم Zeyadnasser</div>
+</div>
+<script>
+var OFFERS=[
+{a:"400",b:"800",p:320},
+{a:"800",b:"1500",p:580},
+{a:"2300",b:"3500",p:1350},
+{a:"4400",b:"6800",p:2550},
+{a:"9500",b:"15 ألف",p:5000}
+];
+var NUM="201067739437",sel=-1;
+var list=document.getElementById("list");
+OFFERS.forEach(function(o,i){
+ var b=document.createElement("button");b.type="button";b.className="pk";
+ b.innerHTML='<span class="q">من <b>'+o.a+'</b> ل <b>'+o.b+'</b> شدة</span><span class="p">'+o.p+' ج</span>';
+ b.onclick=function(){sel=i;[].forEach.call(list.children,function(c,j){c.classList.toggle("on",j===i)});upd();};
+ list.appendChild(b);
+});
+var pid=document.getElementById("pid"),sum=document.getElementById("sum"),err=document.getElementById("err");
+function digits(){return pid.value.replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace(/\D/g,"")}
+function upd(){
+ if(sel<0){sum.textContent="اختار عرض الأول";return}
+ var o=OFFERS[sel];sum.innerHTML='العرض: من <b>'+o.a+'</b> ل <b>'+o.b+'</b> شدة<br>السعر: <b>'+o.p+'</b> جنيه';
+}
+pid.addEventListener("input",function(){pid.value=digits();err.textContent=""});
+document.getElementById("go").onclick=function(){
+ if(sel<0){err.textContent="اختار العرض الأول";return}
+ var id=digits();
+ if(id.length<5||id.length>14){err.textContent="اكتب الـ ID بشكل صحيح (أرقام بس)";return}
+ var o=OFFERS[sel];
+ var msg="السلام عليكم، عايز أطلب شدات ببجي:\nالعرض: من "+o.a+" ل "+o.b+" شدة\nالسعر: "+o.p+" جنيه\nID اللاعب: "+id+"\nهدفع فودافون كاش / إنستاباي.";
+ window.open("https://wa.me/"+NUM+"?text="+encodeURIComponent(msg),"_blank");
+};
+</script>
+</body>
+</html>
